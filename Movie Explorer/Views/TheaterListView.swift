@@ -33,10 +33,8 @@ struct TheaterListView: View {
         return f
     }()
 
-    // MARK: - Body
 
     var body: some View {
-        // Re-evaluates every 30s so shows that start while the screen is open get disabled
         TimelineView(.periodic(from: .now, by: 30)) { context in
             content(now: context.date)
         }
@@ -72,9 +70,6 @@ struct TheaterListView: View {
         .padding(.top)
     }
 
-    // MARK: - Date logic
-
-    /// Start time of a show on a given day, e.g. "7:30 PM" on 18 Nov -> 18 Nov 19:30
     private func showStart(_ time: String, on day: Date) -> Date? {
         guard let parsed = Self.timeFormatter.date(from: time) else { return nil }
         let cal = Calendar.current
@@ -88,24 +83,21 @@ struct TheaterListView: View {
     }
 
     private func isPast(_ time: String, on day: Date, now: Date) -> Bool {
-        guard let start = showStart(time, on: day) else { return true }   // unparsable = not bookable
+        guard let start = showStart(time, on: day) else { return true }
         return start <= now
     }
 
-    /// A day is bookable if at least one theater still has an upcoming show
     private func hasShows(on day: Date, now: Date) -> Bool {
         theaters.contains { theater in
             theater.showTimes.contains { !isPast($0, on: day, now: now) }
         }
     }
 
-    /// The picked date, or the first available date if the picked one has run out
     private func effectiveIndex(now: Date) -> Int {
         if hasShows(on: dates[pickedIndex], now: now) { return pickedIndex }
         return dates.indices.first { hasShows(on: dates[$0], now: now) } ?? pickedIndex
     }
 
-    // MARK: - Date strip
 
     private func dateStrip(selected: Int, now: Date) -> some View {
         HStack(spacing: 6) {
@@ -139,7 +131,6 @@ struct TheaterListView: View {
         .padding(.horizontal)
     }
 
-    // MARK: - Theater card
 
     private func theaterCard(_ theater: Theater, day: Date, dayText: String, now: Date) -> some View {
         let upcoming = theater.showTimes.filter { !isPast($0, on: day, now: now) }
@@ -196,7 +187,6 @@ struct TheaterListView: View {
         let past = isPast(time, on: day, now: now)
 
         if past {
-            // Not a NavigationLink at all, so it can't be tapped
             chipLabel(time, past: true)
         } else {
             NavigationLink {

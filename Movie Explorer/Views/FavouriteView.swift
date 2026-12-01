@@ -59,24 +59,7 @@ struct FavouriteView: View {
 
                                 VStack(alignment: .leading, spacing: 8) {
 
-                                    AsyncImage(
-                                        url: movie.posterPath.flatMap {
-                                            URL(string: "\(Networking.imageBaseURL)\($0)")
-                                        }
-                                    ) { image in
-
-                                        image
-                                            .resizable()
-                                            .scaledToFill()
-
-                                    } placeholder: {
-
-                                        Rectangle()
-                                            .fill(Color.gray.opacity(0.2))
-                                            .overlay {
-                                                ProgressView()
-                                            }
-                                    }
+                                    CachedPosterImage(posterPath: movie.posterPath)
                                     .frame(height: 220)
                                     .frame(maxWidth: .infinity)
                                     .clipShape(
@@ -164,4 +147,3 @@ struct FavoritesView_Previews: PreviewProvider {
         }
     }
 }
-

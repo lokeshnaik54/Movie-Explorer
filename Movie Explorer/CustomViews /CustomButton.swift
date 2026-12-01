@@ -7,7 +7,6 @@
 
 import SwiftUI
 
-// MARK: - Shared look
 
 struct CustomButton: View {
 

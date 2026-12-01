@@ -36,7 +36,7 @@ struct TicketCardView: View {
     private var detailRows: some View {
         VStack(alignment: .leading, spacing: 18) {
             row("Booking ID", booking.id)
-            if let theater = booking.theaterName {      // NEW
+            if let theater = booking.theaterName {
                 row("Theater", theater)
             }
             row("Date", booking.date)
@@ -61,7 +61,7 @@ struct TicketCardView: View {
             QRView(text: booking.id)
                 .frame(width: 160, height: 160)
                 .padding(10)
-                .background(Color.white)   // white keeps it scannable in dark mode
+                .background(Color.white) 
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
             Text("Show this ticket at the cinema")

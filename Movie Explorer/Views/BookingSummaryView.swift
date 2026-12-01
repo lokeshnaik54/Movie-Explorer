@@ -41,7 +41,6 @@ struct BookingSummaryView: View {
         "\(selectedSeats.count) × ₹\(seatPrice)"
     }
 
-    // MARK: - Body
 
     var body: some View {
         VStack(spacing: 25) {
@@ -160,7 +159,6 @@ struct BookingSummaryView: View {
         }
     }
 
-    // MARK: - Helpers
 
     private func summaryRow(_ title: String, value: String) -> some View {
         HStack {

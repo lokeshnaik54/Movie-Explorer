@@ -5,7 +5,6 @@
 //  Created by Gopal Kumar on 18/11/26.
 //
 
-import SwiftUI
 
 import SwiftUI
 
@@ -45,7 +44,6 @@ struct AuthScaffold<Content: View>: View {
             )
             .ignoresSafeArea()
 
-            // Decorative circles
             Circle()
                 .fill(.white.opacity(0.08))
                 .frame(width: 260)

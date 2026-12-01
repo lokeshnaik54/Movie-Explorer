@@ -22,7 +22,6 @@ final class AuthViewModel: ObservableObject {
 
     init() { restoreSession() }
 
-    // MARK: - Sign up
 
     func signUp(name: String, email: String, password: String, confirm: String) async {
         let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -34,7 +33,7 @@ final class AuthViewModel: ObservableObject {
         }
 
         isLoading = true
-        try? await Task.sleep(nanoseconds: 800_000_000)   // simulates a network call
+        try? await Task.sleep(nanoseconds: 800_000_000)
         defer { isLoading = false }
 
         var users = loadUsers()
@@ -57,8 +56,6 @@ final class AuthViewModel: ObservableObject {
         startSession(for: user)
     }
 
-    // MARK: - Log in
-
     func login(email: String, password: String) async {
         let email = normalized(email)
 
@@ -70,8 +67,6 @@ final class AuthViewModel: ObservableObject {
         isLoading = true
         try? await Task.sleep(nanoseconds: 800_000_000)
         defer { isLoading = false }
-
-        // Same message for "no account" and "wrong password" so it doesn't leak which emails exist
         guard let user = loadUsers()[email],
               user.passwordHash == hash(password, salt: user.salt)
         else {
@@ -82,14 +77,12 @@ final class AuthViewModel: ObservableObject {
         startSession(for: user)
     }
 
-    // MARK: - Log out
 
     func logout() {
         currentUser = nil
         UserDefaults.standard.removeObject(forKey: sessionKey)
     }
 
-    // MARK: - Session
 
     private func startSession(for user: AppUser) {
         currentUser = user
@@ -101,7 +94,6 @@ final class AuthViewModel: ObservableObject {
         currentUser = loadUsers()[email]
     }
 
-    // MARK: - Validation
 
     private func validateSignUp(name: String, email: String, password: String, confirm: String) -> String? {
         if name.isEmpty { return "Enter your name." }
@@ -120,7 +112,6 @@ final class AuthViewModel: ObservableObject {
         email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
-    // MARK: - Storage
 
     private func hash(_ password: String, salt: String) -> String {
         let digest = SHA256.hash(data: Data((salt + password).utf8))

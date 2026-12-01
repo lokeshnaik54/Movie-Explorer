@@ -13,7 +13,7 @@ struct SideMenuView: View {
     @EnvironmentObject var favoriteViewModel: FavoriteViewModel
     @EnvironmentObject var historyViewModel: BookingHistoryViewModel
 
-    let selectedTab: Int          // 0 Home, 1 Search, 2 Tickets
+    let selectedTab: Int
     let onHome: () -> Void
     let onSearch: () -> Void
     let onFavorites: () -> Void
@@ -77,7 +77,6 @@ struct SideMenuView: View {
         .shadow(color: .black.opacity(0.3), radius: 16, x: 6)
     }
 
-    // MARK: - Background
 
     private var background: some View {
         ZStack {
@@ -104,7 +103,6 @@ struct SideMenuView: View {
         .clipShape(RoundedRectangle(cornerRadius: 32, style: .continuous))
     }
 
-    // MARK: - Profile
 
     private var profile: some View {
         HStack(spacing: 14) {
@@ -164,7 +162,6 @@ struct SideMenuView: View {
         .background(.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
     }
 
-    // MARK: - Rows
 
     private func menuRow(
         icon: String,
@@ -227,8 +224,3 @@ struct SideMenuView: View {
     }
 }
 
-//struct SideMenuView_Previews: PreviewProvider {
-//    static var previews: some View {
-//        SideMenuView(onHome: {}, onFavorites: {}, onBookings: {}, onLogout: {})
-//    }
-//}

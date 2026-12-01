@@ -20,7 +20,6 @@ extension Movie {
         Movie.releaseFormatter.date(from: releaseDate)
     }
 
-    /// A missing or unparsable date counts as not released yet.
     var isReleased: Bool {
         guard let date = releaseDateValue else { return false }
         return date <= Date()

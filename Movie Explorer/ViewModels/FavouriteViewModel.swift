@@ -1,4 +1,3 @@
-
 import SwiftUI
 
 class FavoriteViewModel: ObservableObject {
@@ -9,10 +8,19 @@ class FavoriteViewModel: ObservableObject {
         }
     }
 
-    private let favoritesKey = "SavedFavoriteMovies"
+    private var userID: UUID?
 
-    init() {
+    /// Each user gets a separate storage key
+    private var favoritesKey: String? {
+        userID.map { "SavedFavoriteMovies_\($0.uuidString)" }
+    }
+    func switchUser(to id: UUID?) {
+        userID = nil               // stops saving while the list is cleared
+        favoriteMovies = []
+
+        userID = id
         loadFavorites()
+        favoriteMovies.forEach(keepPoster)
     }
 
 
@@ -27,6 +35,7 @@ class FavoriteViewModel: ObservableObject {
         } else {
 
             favoriteMovies.append(movie)
+            keepPoster(movie)
         }
     }
 
@@ -40,7 +49,16 @@ class FavoriteViewModel: ObservableObject {
     }
 
 
+
+    private func keepPoster(_ movie: Movie) {
+        guard let path = movie.posterPath else { return }
+        Task { await ImageStore.shared.savePermanently(path) }
+    }
+
+
     private func saveFavorites() {
+
+        guard let favoritesKey else { return }
 
         do {
 
@@ -57,7 +75,8 @@ class FavoriteViewModel: ObservableObject {
 
     private func loadFavorites() {
 
-        guard let data = UserDefaults.standard.data(forKey: favoritesKey) else {
+        guard let favoritesKey,
+              let data = UserDefaults.standard.data(forKey: favoritesKey) else {
             return
         }
 

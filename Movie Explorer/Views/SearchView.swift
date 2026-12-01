@@ -31,24 +31,36 @@ struct SearchView: View {
         && viewModel.searchResults.isEmpty
     }
 
-    // NEW
+ 
     private var isLoadingMore: Bool {
         isSearchingMode ? viewModel.isSearchingMore : viewModel.isLoadingMore
     }
 
-    // MARK: - Body
 
     var body: some View {
         VStack(spacing: 0) {
             searchBar
+
+            if viewModel.isOffline {
+                OfflineBanner {
+                    Task {
+                        if isSearchingMode {
+                            await viewModel.search(query: query)
+                        } else {
+                            await viewModel.retry()
+                        }
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 8)
+            }
+
             content
         }
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.inline)
         .task {
-            if viewModel.movies.isEmpty {
-                await viewModel.fetchMovies()
-            }
+            await viewModel.fetchMovies()
         }
         .task(id: query) {
             guard isSearchingMode else {
@@ -74,9 +86,6 @@ struct SearchView: View {
             primaryTitle: "OK"
         )
     }
-
-    // MARK: - Search bar
-
     private var searchBar: some View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
@@ -112,8 +121,6 @@ struct SearchView: View {
         .animation(.easeInOut(duration: 0.2), value: isFocused)
     }
 
-    // MARK: - Content
-
     @ViewBuilder
     private var content: some View {
         if showNoResults {
@@ -122,6 +129,7 @@ struct SearchView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     sectionHeader
+                        .id("top")
                     grid
 
                     // NEW: bottom spinner
@@ -171,19 +179,7 @@ struct SearchView: View {
     private func movieCard(_ movie: Movie) -> some View {
         VStack(alignment: .leading, spacing: 8) {
 
-            AsyncImage(
-                url: movie.posterPath.flatMap {
-                    URL(string: "\(Networking.imageBaseURL)\($0)")
-                }
-            ) { image in
-                image
-                    .resizable()
-                    .scaledToFill()
-            } placeholder: {
-                Rectangle()
-                    .fill(Color.gray.opacity(0.2))
-                    .overlay { Image(systemName: "film") }
-            }
+            CachedPosterImage(posterPath: movie.posterPath)
             .frame(height: 220)
             .frame(maxWidth: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: 14))
@@ -214,7 +210,6 @@ struct SearchView: View {
         .padding(8)
     }
 
-    // MARK: - No results
 
     private var noResults: some View {
         VStack(spacing: 12) {
@@ -238,7 +233,6 @@ struct SearchView: View {
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: - Error binding
 
     private var errorBinding: Binding<Bool> {
         Binding(

@@ -15,6 +15,12 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
 
+                if viewModel.isOffline {
+                    OfflineBanner {
+                        Task { await viewModel.retry() }
+                    }
+                }
+
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(viewModel.movies) { movie in
                         NavigationLink {
@@ -22,21 +28,7 @@ struct HomeView: View {
                         } label: {
                             VStack(alignment: .leading, spacing: 8) {
 
-                                AsyncImage(
-                                    url: movie.posterPath.flatMap {
-                                        URL(string: "\(Networking.imageBaseURL)\($0)")
-                                    }
-                                ) { image in
-                                    image
-                                        .resizable()
-                                        .scaledToFill()
-                                } placeholder: {
-                                    Rectangle()
-                                        .fill(Color.gray.opacity(0.2))
-                                        .overlay {
-                                            ProgressView()
-                                        }
-                                }
+                                CachedPosterImage(posterPath: movie.posterPath)
                                 .frame(height: 220)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
@@ -93,9 +85,7 @@ struct HomeView: View {
             secondaryTitle: "Cancel"
         )
         .task {
-            if viewModel.movies.isEmpty {
-                await viewModel.fetchMovies()
-            }
+            await viewModel.fetchMovies()
         }
     }
 

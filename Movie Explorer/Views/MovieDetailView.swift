@@ -21,19 +21,7 @@ struct MovieDetailView: View {
             
             VStack(alignment: .leading, spacing: 20) {
                 
-                AsyncImage(
-                    url: movie.posterPath.flatMap {
-                        URL(string: "\(Networking.imageBaseURL)\($0)")
-                    }
-                ) { image in
-                    image.resizable().scaledToFit()
-                } placeholder: {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.2))
-                        .overlay {
-                            ProgressView()
-                        }
-                }
+                CachedPosterImage(posterPath: movie.posterPath, contentMode: .fit)
                 .frame(maxWidth: .infinity)
                 .frame(height: 400)
                 
@@ -80,10 +68,10 @@ struct MovieDetailView: View {
                         .font(.body)
                         .foregroundStyle(.secondary)
                     
-                    // CHANGED: booking only for released movies
+                  
                     if movie.isReleased {
                         CustomBtn(title: "Book Tickets", destination: {
-                            TheaterListView(movie: movie)     
+                            TheaterListView(movie: movie)
                         })
                         .padding(.top, 15)
                     } else {

@@ -90,15 +90,7 @@ private struct BookingRow: View {
     }
 
     private var poster: some View {
-        AsyncImage(
-            url: booking.posterPath.flatMap {
-                URL(string: "\(Networking.imageBaseURL)\($0)")
-            }
-        ) { image in
-            image.resizable().scaledToFill()
-        } placeholder: {
-            Rectangle().fill(Color.gray.opacity(0.2))
-        }
+        CachedPosterImage(posterPath: booking.posterPath)
         .frame(width: 60, height: 85)
         .clipShape(RoundedRectangle(cornerRadius: 8))
     }

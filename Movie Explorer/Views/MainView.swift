@@ -1,11 +1,11 @@
 import SwiftUI
 
-// Lets any screen inside the app jump back to the Home tab
+
 private struct GoHomeKey: EnvironmentKey {
     static let defaultValue: () -> Void = { }
 }
 
-// Lets any screen open the side menu
+
 private struct OpenMenuKey: EnvironmentKey {
     static let defaultValue: () -> Void = { }
 }
@@ -66,7 +66,7 @@ struct MainView: View {
                     },
                     onFavorites: {
                         showMenu = false
-                        showFavorites = true          // pushes the screen
+                        showFavorites = true
                     },
                     onBookings: {
                         showMenu = false
@@ -91,6 +91,10 @@ struct MainView: View {
         .environmentObject(historyViewModel)
         .environment(\.goHome, goHome)
         .environment(\.openMenu, openMenu)
+        .task(id: auth.currentUser?.id) {
+            favoriteViewModel.switchUser(to: auth.currentUser?.id)
+            historyViewModel.switchUser(to: auth.currentUser?.id)
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .animation(.easeInOut(duration: 0.28), value: showMenu)
         .customAlert(
@@ -105,13 +109,10 @@ struct MainView: View {
         )
     }
 
-    // MARK: - Actions
 
     private func openMenu() {
         showMenu = true
     }
-
-    /// Switch tab and make sure a pushed Favorites screen doesn't reopen on the new tab
     private func select(_ tab: Int) {
         showFavorites = false
         withAnimation(.spring(blendDuration: 0.3)) {
@@ -125,7 +126,6 @@ struct MainView: View {
         stackID = UUID()
     }
 
-    // MARK: - Tab page
 
     private func tabPage<Content: View>(
         @ViewBuilder _ content: () -> Content
@@ -142,7 +142,6 @@ struct MainView: View {
         .id(stackID)
     }
 
-    // MARK: - Tab bar
 
     private var customTabBar: some View {
 

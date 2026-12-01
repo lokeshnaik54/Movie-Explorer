@@ -20,7 +20,7 @@ struct SeatSelectionView: View {
     private let rows = ["A", "B", "C", "D", "E"]
     private let seatNumbers = 1...6
 
-    // Stable "random" booked seats per theater + date + time
+
     private var bookedSeats: Set<String> {
         var n = (theater.id + selectedDate + selectedTime)
             .unicodeScalars

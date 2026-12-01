@@ -52,7 +52,6 @@ struct LoginView: View {
             }
             .navigationBarHidden(true)
         }
-        // On the stack, so the loader and alert also cover the Sign Up screen
         .overlay {
             if auth.isLoading { CustomLoaderView() }
         }

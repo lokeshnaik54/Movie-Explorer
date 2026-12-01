@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		180F7D8130BE8E0E00004CE4 /* ImageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180F7D8030BE8E0E00004CE4 /* ImageStore.swift */; };
+		180F7D8330BE8E3B00004CE4 /* CachedPosterImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180F7D8230BE8E3B00004CE4 /* CachedPosterImage.swift */; };
+		180F7D8530BE8E6400004CE4 /* MovieCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180F7D8430BE8E6400004CE4 /* MovieCache.swift */; };
+		180F7D8730BE8F5D00004CE4 /* OfflineBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180F7D8630BE8F5D00004CE4 /* OfflineBanner.swift */; };
 		1856228E30AC36F0004BA9C7 /* MovieModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1856228D30AC36F0004BA9C7 /* MovieModel.swift */; };
 		1856229030AC36FC004BA9C7 /* MovieViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1856228F30AC36FC004BA9C7 /* MovieViewModel.swift */; };
 		1856229330AC379A004BA9C7 /* Networking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1856229230AC379A004BA9C7 /* Networking.swift */; };
@@ -32,7 +36,7 @@
 		18CCE12930AD8873009A285D /* TheaterModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12830AD8873009A285D /* TheaterModel.swift */; };
 		18CCE12B30AD889F009A285D /* TheaterListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12A30AD889F009A285D /* TheaterListView.swift */; };
 		18CCE12D30AD8FBA009A285D /* SignUpModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12C30AD8FBA009A285D /* SignUpModel.swift */; };
-		18CCE12F30AD8FD7009A285D /* SignUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12E30AD8FD7009A285D /* SignUpViewModel.swift */; };
+		18CCE12F30AD8FD7009A285D /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12E30AD8FD7009A285D /* AuthViewModel.swift */; };
 		18CCE13130AD900C009A285D /* CustomTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE13030AD900C009A285D /* CustomTextField.swift */; };
 		18CCE13330AD9040009A285D /* LogivView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE13230AD9040009A285D /* LogivView.swift */; };
 		18CCE13530AD9092009A285D /* SignUpView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE13430AD9092009A285D /* SignUpView.swift */; };
@@ -49,6 +53,10 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		180F7D8030BE8E0E00004CE4 /* ImageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageStore.swift; sourceTree = "<group>"; };
+		180F7D8230BE8E3B00004CE4 /* CachedPosterImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedPosterImage.swift; sourceTree = "<group>"; };
+		180F7D8430BE8E6400004CE4 /* MovieCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieCache.swift; sourceTree = "<group>"; };
+		180F7D8630BE8F5D00004CE4 /* OfflineBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineBanner.swift; sourceTree = "<group>"; };
 		1856228D30AC36F0004BA9C7 /* MovieModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieModel.swift; sourceTree = "<group>"; };
 		1856228F30AC36FC004BA9C7 /* MovieViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieViewModel.swift; sourceTree = "<group>"; };
 		1856229230AC379A004BA9C7 /* Networking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Networking.swift; sourceTree = "<group>"; };
@@ -74,7 +82,7 @@
 		18CCE12830AD8873009A285D /* TheaterModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheaterModel.swift; sourceTree = "<group>"; };
 		18CCE12A30AD889F009A285D /* TheaterListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheaterListView.swift; sourceTree = "<group>"; };
 		18CCE12C30AD8FBA009A285D /* SignUpModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpModel.swift; sourceTree = "<group>"; };
-		18CCE12E30AD8FD7009A285D /* SignUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewModel.swift; sourceTree = "<group>"; };
+		18CCE12E30AD8FD7009A285D /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
 		18CCE13030AD900C009A285D /* CustomTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomTextField.swift; sourceTree = "<group>"; };
 		18CCE13230AD9040009A285D /* LogivView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogivView.swift; sourceTree = "<group>"; };
 		18CCE13430AD9092009A285D /* SignUpView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpView.swift; sourceTree = "<group>"; };
@@ -144,7 +152,7 @@
 				18CCE12630AD871B009A285D /* Movie+release.swift */,
 				185622A630AC48E0004BA9C7 /* FavouriteViewModel.swift */,
 				185622B030AC722B004BA9C7 /* BookingHistoryViewModel.swift */,
-				18CCE12E30AD8FD7009A285D /* SignUpViewModel.swift */,
+				18CCE12E30AD8FD7009A285D /* AuthViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -154,6 +162,8 @@
 			children = (
 				1856229230AC379A004BA9C7 /* Networking.swift */,
 				1856229830AC3AC0004BA9C7 /* APIService.swift */,
+				180F7D8030BE8E0E00004CE4 /* ImageStore.swift */,
+				180F7D8430BE8E6400004CE4 /* MovieCache.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -202,6 +212,8 @@
 			isa = PBXGroup;
 			children = (
 				1856229A30AC3D49004BA9C7 /* CustomLoader.swift */,
+				180F7D8230BE8E3B00004CE4 /* CachedPosterImage.swift */,
+				180F7D8630BE8F5D00004CE4 /* OfflineBanner.swift */,
 				18CCE13830AD92D5009A285D /* AuthScaffold.swift */,
 				18CCE13030AD900C009A285D /* CustomTextField.swift */,
 				185622B830AC773A004BA9C7 /* FavoritesToolbarButton.swift */,
@@ -283,6 +295,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1856229F30AC3EB4004BA9C7 /* ShowTimeView.swift in Sources */,
+				180F7D8730BE8F5D00004CE4 /* OfflineBanner.swift in Sources */,
 				185622A530AC4821004BA9C7 /* BookingConformationView.swift in Sources */,
 				18CCE12730AD871B009A285D /* Movie+release.swift in Sources */,
 				18CCE12930AD8873009A285D /* TheaterModel.swift in Sources */,
@@ -292,6 +305,7 @@
 				18CCE13730AD9211009A285D /* SideMenuView.swift in Sources */,
 				185622AB30AC56E9004BA9C7 /* CustomButton.swift in Sources */,
 				185622B730AC72DA004BA9C7 /* BookingHistoryView.swift in Sources */,
+				180F7D8330BE8E3B00004CE4 /* CachedPosterImage.swift in Sources */,
 				185622B930AC773A004BA9C7 /* FavoritesToolbarButton.swift in Sources */,
 				18FA4C203099B1B600EAABE0 /* HomeView.swift in Sources */,
 				18EC3AE030AC84ED00991C1F /* SplashView.swift in Sources */,
@@ -302,7 +316,7 @@
 				185622B130AC722B004BA9C7 /* BookingHistoryViewModel.swift in Sources */,
 				18CCE12D30AD8FBA009A285D /* SignUpModel.swift in Sources */,
 				185622B330AC7246004BA9C7 /* QRView.swift in Sources */,
-				18CCE12F30AD8FD7009A285D /* SignUpViewModel.swift in Sources */,
+				18CCE12F30AD8FD7009A285D /* AuthViewModel.swift in Sources */,
 				185622B530AC72AB004BA9C7 /* TicketCardView.swift in Sources */,
 				18FA4C243099B30E00EAABE0 /* FavouriteView.swift in Sources */,
 				18FA4C143099A54200EAABE0 /* MainView.swift in Sources */,
@@ -312,11 +326,13 @@
 				1856229D30AC3DCC004BA9C7 /* MovieDetailView.swift in Sources */,
 				1856229930AC3AC0004BA9C7 /* APIService.swift in Sources */,
 				1856229730AC3941004BA9C7 /* MovieResponse.swift in Sources */,
+				180F7D8530BE8E6400004CE4 /* MovieCache.swift in Sources */,
 				185622A930AC4CCC004BA9C7 /* CustomAlertView.swift in Sources */,
 				185622AF30AC71F9004BA9C7 /* BookingRecordModel.swift in Sources */,
 				185622A730AC48E0004BA9C7 /* FavouriteViewModel.swift in Sources */,
 				18CCE13530AD9092009A285D /* SignUpView.swift in Sources */,
 				18FA4C123099A54200EAABE0 /* Movie_ExplorerApp.swift in Sources */,
+				180F7D8130BE8E0E00004CE4 /* ImageStore.swift in Sources */,
 				185622AD30AC5766004BA9C7 /* CustomBackButton.swift in Sources */,
 				1856229B30AC3D49004BA9C7 /* CustomLoader.swift in Sources */,
 			);

@@ -16,8 +16,6 @@ struct SignUpView: View {
     @State private var email = ""
     @State private var password = ""
     @State private var confirm = ""
-
-    // 0 = too short ... 3 = strong
     private var strength: Int {
         var score = 0
         if password.count >= 6 { score += 1 }

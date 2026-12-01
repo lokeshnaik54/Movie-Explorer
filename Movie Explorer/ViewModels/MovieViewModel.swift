@@ -11,12 +11,10 @@ import Foundation
 @MainActor
 class MovieViewModel: ObservableObject {
 
-    // Popular
     @Published var movies: [Movie] = []
     @Published var isLoading = false
     @Published var isLoadingMore = false
-
-    // Search
+    @Published var isOffline = false
     @Published var searchResults: [Movie] = []
     @Published var isSearching = false
     @Published var isSearchingMore = false
@@ -28,13 +26,18 @@ class MovieViewModel: ObservableObject {
     private var searchPage = 0
     private var searchTotalPages = 1
     private var activeSearchQuery = ""
-    private let maxPage = 500   // TMDB only serves up to page 500
+    private let maxPage = 500
 
-    // MARK: - Popular
 
     func fetchMovies() async {
-        guard movies.isEmpty, !isLoading else { return }
-        isLoading = true
+        guard currentPage == 0, !isLoading else { return }
+
+       
+        if movies.isEmpty {
+            movies = MovieCache.load()
+        }
+
+        isLoading = movies.isEmpty
         await loadPopularPage(1)
         isLoading = false
     }
@@ -42,6 +45,7 @@ class MovieViewModel: ObservableObject {
     func loadMoreIfNeeded(current movie: Movie) async {
         guard let last = movies.last, last.id == movie.id else { return }
         guard !isLoading, !isLoadingMore,
+              currentPage > 0,
               currentPage < min(totalPages, maxPage) else { return }
         isLoadingMore = true
         await loadPopularPage(currentPage + 1)
@@ -49,7 +53,7 @@ class MovieViewModel: ObservableObject {
     }
 
     func retry() async {
-        if movies.isEmpty {
+        if currentPage == 0 {
             await fetchMovies()
         } else if !isLoadingMore {
             isLoadingMore = true
@@ -63,15 +67,19 @@ class MovieViewModel: ObservableObject {
             let response = try await APIService.shared.fetchPopularMovies(page: page)
             currentPage = response.page
             totalPages = response.totalPages
-            let existing = Set(movies.map(\.id))
-            movies += response.results.filter { !existing.contains($0.id) }
+            isOffline = false
+            let base = page == 1 ? [] : movies
+            let existing = Set(base.map(\.id))
+            movies = base + response.results.filter { !existing.contains($0.id) }
+            MovieCache.save(movies)
         } catch {
             if isCancellation(error) { return }
+            isOffline = isNetworkError(error)
+            if isOffline && !movies.isEmpty { return }
             errorMessage = error.localizedDescription
         }
     }
 
-    // MARK: - Search
 
     func search(query: String) async {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -91,6 +99,7 @@ class MovieViewModel: ObservableObject {
     func loadMoreSearchIfNeeded(current movie: Movie) async {
         guard let last = searchResults.last, last.id == movie.id else { return }
         guard !isSearching, !isSearchingMore,
+              searchPage > 0,
               searchPage < min(searchTotalPages, maxPage) else { return }
 
         let text = activeSearchQuery
@@ -102,22 +111,40 @@ class MovieViewModel: ObservableObject {
     private func loadSearchPage(_ page: Int, for text: String) async {
         do {
             let response = try await APIService.shared.searchMovies(query: text, page: page)
-            guard text == activeSearchQuery else { return }   // ignore stale responses
+            guard text == activeSearchQuery else { return }
             searchPage = response.page
             searchTotalPages = response.totalPages
+            isOffline = false
             let existing = Set(searchResults.map(\.id))
             searchResults += response.results.filter { !existing.contains($0.id) }
         } catch {
             if isCancellation(error) { return }
             guard text == activeSearchQuery else { return }
+            isOffline = isNetworkError(error)
+
+    
+            if isOffline && page == 1 {
+                searchResults = MovieCache.load().filter {
+                    $0.title.localizedCaseInsensitiveContains(text)
+                }
+                if !searchResults.isEmpty { return }
+            }
             errorMessage = error.localizedDescription
         }
     }
 
-    // A cancelled request (user kept typing, or the card scrolled away)
-    // is not a real error, so don't show an alert for it.
+
     private func isCancellation(_ error: Error) -> Bool {
         error is CancellationError || (error as? URLError)?.code == .cancelled
     }
-}
 
+    private func isNetworkError(_ error: Error) -> Bool {
+        guard let code = (error as? URLError)?.code else { return false }
+        let offlineCodes: [URLError.Code] = [
+            .notConnectedToInternet, .networkConnectionLost, .timedOut,
+            .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed,
+            .dataNotAllowed, .internationalRoamingOff
+        ]
+        return offlineCodes.contains(code)
+    }
+}
