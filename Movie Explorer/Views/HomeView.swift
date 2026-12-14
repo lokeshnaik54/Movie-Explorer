@@ -3,7 +3,6 @@ import SwiftUI
 struct HomeView: View {
 
     @StateObject private var viewModel = MovieViewModel()
-    @Environment(\.openMenu) private var openMenu
 
     let columns = [
         GridItem(.flexible()),
@@ -58,17 +57,6 @@ struct HomeView: View {
         }
         .navigationTitle("Popular Movies")
         .navigationBarBackButtonHidden(true)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarLeading) {
-                Button {
-                    openMenu()
-                } label: {
-                    Image(systemName: "line.3.horizontal")
-                        .font(.title3)
-                        .foregroundStyle(.purple)
-                }
-            }
-        }
         .overlay {
             if viewModel.isLoading {
                 CustomLoaderView()

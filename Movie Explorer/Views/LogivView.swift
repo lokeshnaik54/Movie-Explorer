@@ -32,6 +32,13 @@ struct LoginView: View {
                 CustomTextField(icon: "lock", placeholder: "Password",
                                 text: $password, isSecure: true)
 
+                NavigationLink("Forgot Password?") {
+                    ForgotPasswordView(email: email)
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.purple)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+
                 PrimaryButton(title: "Log In") {
                     Task { await auth.login(email: email, password: password) }
                 }
@@ -77,4 +84,3 @@ struct LogivView_Previews: PreviewProvider {
             .environmentObject(AuthViewModel())
     }
 }
-

@@ -77,6 +77,35 @@ final class AuthViewModel: ObservableObject {
         startSession(for: user)
     }
 
+    func resetPassword(email: String, newPassword: String, confirm: String) async -> Bool {
+        let email = normalized(email)
+
+        if let problem = validateReset(email: email, password: newPassword, confirm: confirm) {
+            errorMessage = problem
+            return false
+        }
+
+        isLoading = true
+        try? await Task.sleep(nanoseconds: 800_000_000)
+        defer { isLoading = false }
+
+        var users = loadUsers()
+        guard let user = users[email] else {
+            errorMessage = "No account found with this email."
+            return false
+        }
+        let salt = UUID().uuidString          // this line must be here
+           users[email] = AppUser(
+               id: user.id,
+               name: user.name,
+               email: user.email,
+               salt: salt,
+               passwordHash: hash(newPassword, salt: salt)
+           )
+           saveUsers(users)
+           return true
+       }
+
 
     func logout() {
         currentUser = nil
@@ -97,6 +126,13 @@ final class AuthViewModel: ObservableObject {
 
     private func validateSignUp(name: String, email: String, password: String, confirm: String) -> String? {
         if name.isEmpty { return "Enter your name." }
+        if !isValidEmail(email) { return "Enter a valid email address." }
+        if password.count < 6 { return "Password must be at least 6 characters." }
+        if password != confirm { return "Passwords don't match." }
+        return nil
+    }
+
+    private func validateReset(email: String, password: String, confirm: String) -> String? {
         if !isValidEmail(email) { return "Enter a valid email address." }
         if password.count < 6 { return "Password must be at least 6 characters." }
         if password != confirm { return "Passwords don't match." }

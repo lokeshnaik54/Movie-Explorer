@@ -42,6 +42,7 @@ struct CustomAlertView: View {
                 .multilineTextAlignment(.center)
 
             buttons
+
         }
         .padding(24)
         .frame(maxWidth: 320)
@@ -53,26 +54,30 @@ struct CustomAlertView: View {
     private var buttons: some View {
         HStack(spacing: 12) {
             if let secondaryTitle {
-                Button(secondaryTitle) {
+                Button {
                     secondaryAction?()
+                }label:{
+                    Text(secondaryTitle)
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 12)
+                        .background(Color.gray.opacity(0.8))
+                        .clipShape(RoundedRectangle(cornerRadius: 12))
                 }
-                .font(.headline)
-                .foregroundStyle(.primary)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
-                .background(Color.gray.opacity(0.2))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
             }
 
-            Button(primaryTitle) {
+            Button{
                 primaryAction()
+            }label: {
+                Text(primaryTitle)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(Color.purple)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
             }
-            .font(.headline)
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(Color.purple)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
         }
     }
 }

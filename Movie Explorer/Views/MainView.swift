@@ -135,6 +135,17 @@ struct MainView: View {
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     customTabBar
                 }
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        Button {
+                            openMenu()
+                        } label: {
+                            Image(systemName: "line.3.horizontal")
+                                .font(.title3)
+                                .foregroundStyle(.purple)
+                        }
+                    }
+                }
                 .navigationDestination(isPresented: $showFavorites) {
                     FavouriteView()
                 }
