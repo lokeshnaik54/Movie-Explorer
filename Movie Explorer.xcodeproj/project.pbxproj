@@ -32,6 +32,7 @@
 		185622B530AC72AB004BA9C7 /* TicketCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185622B430AC72AB004BA9C7 /* TicketCardView.swift */; };
 		185622B730AC72DA004BA9C7 /* BookingHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185622B630AC72DA004BA9C7 /* BookingHistoryView.swift */; };
 		185622B930AC773A004BA9C7 /* FavoritesToolbarButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185622B830AC773A004BA9C7 /* FavoritesToolbarButton.swift */; };
+		18A5A9F030CBD85D00D4CB44 /* ForgotPasswordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18A5A9EF30CBD85D00D4CB44 /* ForgotPasswordView.swift */; };
 		18CCE12730AD871B009A285D /* Movie+release.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12630AD871B009A285D /* Movie+release.swift */; };
 		18CCE12930AD8873009A285D /* TheaterModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12830AD8873009A285D /* TheaterModel.swift */; };
 		18CCE12B30AD889F009A285D /* TheaterListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18CCE12A30AD889F009A285D /* TheaterListView.swift */; };
@@ -78,6 +79,7 @@
 		185622B430AC72AB004BA9C7 /* TicketCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketCardView.swift; sourceTree = "<group>"; };
 		185622B630AC72DA004BA9C7 /* BookingHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookingHistoryView.swift; sourceTree = "<group>"; };
 		185622B830AC773A004BA9C7 /* FavoritesToolbarButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesToolbarButton.swift; sourceTree = "<group>"; };
+		18A5A9EF30CBD85D00D4CB44 /* ForgotPasswordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForgotPasswordView.swift; sourceTree = "<group>"; };
 		18CCE12630AD871B009A285D /* Movie+release.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Movie+release.swift"; sourceTree = "<group>"; };
 		18CCE12830AD8873009A285D /* TheaterModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheaterModel.swift; sourceTree = "<group>"; };
 		18CCE12A30AD889F009A285D /* TheaterListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheaterListView.swift; sourceTree = "<group>"; };
@@ -126,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				18FA4C233099B30E00EAABE0 /* FavouriteView.swift */,
+				18A5A9EF30CBD85D00D4CB44 /* ForgotPasswordView.swift */,
 				18FA4C213099B23000EAABE0 /* SearchView.swift */,
 				18FA4C133099A54200EAABE0 /* MainView.swift */,
 				18FA4C1F3099B1B600EAABE0 /* HomeView.swift */,
@@ -316,6 +319,7 @@
 				185622B130AC722B004BA9C7 /* BookingHistoryViewModel.swift in Sources */,
 				18CCE12D30AD8FBA009A285D /* SignUpModel.swift in Sources */,
 				185622B330AC7246004BA9C7 /* QRView.swift in Sources */,
+				18A5A9F030CBD85D00D4CB44 /* ForgotPasswordView.swift in Sources */,
 				18CCE12F30AD8FD7009A285D /* AuthViewModel.swift in Sources */,
 				185622B530AC72AB004BA9C7 /* TicketCardView.swift in Sources */,
 				18FA4C243099B30E00EAABE0 /* FavouriteView.swift in Sources */,
